@@ -1,0 +1,26 @@
+$main-color: #2c4a73;
+$padding: 20px;
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  background: $main-color;
+  color: rgb(151, 29, 29);
+  padding: $padding;
+
+  h1 {
+    margin: 0;
+  }
+}
+
+.sidebar {
+  background: #0d7716;
+  padding: $padding;
+}
+
+.content {
+  padding: $padding;
+}
