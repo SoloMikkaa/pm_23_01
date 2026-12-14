@@ -16,7 +16,7 @@ function clean(done) {
   done();
 }
 
-// HTML: збираємо сторінку з частин (header, sidebar) через @@include
+// HTML: збираємо сторінку з частин (components/*.html) через @@include
 function html() {
   return src('src/app/index.html')
     .pipe(fileInclude({ prefix: '@@', basepath: '@file' }))
@@ -50,6 +50,26 @@ function images() {
     .pipe(dest('dist/imgs/'));
 }
 
+// ЛР2: копіювання мініфікованих CSS-файлів Bootstrap (і його іконок) у dist/css
+function bootstrapCss() {
+  return src([
+    'node_modules/bootstrap/dist/css/bootstrap.min.css',
+    'node_modules/bootstrap-icons/font/bootstrap-icons.min.css'
+  ]).pipe(dest('dist/css/'));
+}
+
+// ЛР2: копіювання мініфікованих JS-файлів Bootstrap у dist/js
+function bootstrapJs() {
+  return src('node_modules/bootstrap/dist/js/bootstrap.bundle.min.js')
+    .pipe(dest('dist/js/'));
+}
+
+// ЛР2: шрифти іконок Bootstrap Icons (на них посилається bootstrap-icons.min.css)
+function bootstrapIcons() {
+  return src('node_modules/bootstrap-icons/font/fonts/*', { encoding: false })
+    .pipe(dest('dist/css/fonts/'));
+}
+
 // BrowserSync: локальний сервер з автооновленням сторінки
 function serve(done) {
   browserSync.init({
@@ -67,7 +87,10 @@ function watcher() {
 }
 
 // Збірка: спочатку очищення, потім усі таски паралельно
-const build = series(clean, parallel(html, styles, scripts, images));
+const build = series(
+  clean,
+  parallel(bootstrapCss, bootstrapJs, bootstrapIcons, html, styles, scripts, images)
+);
 
 exports.build = build;
 exports.default = series(build, serve, watcher);

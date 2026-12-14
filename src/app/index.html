@@ -1,20 +1,41 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лабораторна робота 1</title>
+  <title>Robert L. Alvarez — Resume</title>
+
+  <!-- Шрифт з макета -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,700;0,800;0,900;1,400;1,500;1,700&display=swap">
+
+  <!-- Bootstrap підключається ПЕРЕД власними стилями -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
   <link rel="stylesheet" href="css/index.min.css">
 </head>
 <body>
-  @@include('components/header.html')
-  @@include('components/sidebar.html')
+  <div class="resume mx-auto shadow-lg">
+    @@include('components/header.html')
+    @@include('components/profile.html')
 
-  <main class="content">
-    <h2>Основний контент</h2>
-    <img src="imgs/photo.jpg" alt="Фото" width="300">
-  </main>
+    <!-- Сітка Bootstrap: дві колонки по 6 з 12 (на вузьких екранах — одна під одною) -->
+    <div class="row g-0">
+      <div class="col-12 col-lg-6 d-flex flex-column">
+        @@include('components/skills.html')
+        @@include('components/education.html')
+        @@include('components/hobbies.html')
+      </div>
+      <div class="col-12 col-lg-6 d-flex flex-column">
+        @@include('components/experience.html')
+        @@include('components/reference.html')
+      </div>
+    </div>
+  </div>
 
+  <!-- Bootstrap JS підключається ПЕРЕД власними скриптами -->
+  <script src="js/bootstrap.bundle.min.js"></script>
   <script src="js/index.min.js"></script>
 </body>
 </html>
