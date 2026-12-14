@@ -70,6 +70,13 @@ function bootstrapIcons() {
     .pipe(dest('dist/css/fonts/'));
 }
 
+// ЛР5: копіювання файлу даних data.json у dist/data
+function data() {
+  return src('src/app/data/**/*.json')
+    .pipe(dest('dist/data/'))
+    .pipe(browserSync.stream());
+}
+
 // BrowserSync: локальний сервер з автооновленням сторінки
 function serve(done) {
   browserSync.init({
@@ -84,12 +91,13 @@ function watcher() {
   watch('src/app/scss/**/*.scss', styles);
   watch('src/app/js/**/*.js', scripts);
   watch('src/app/imgs/**/*', images);
+  watch('src/app/data/**/*.json', data);
 }
 
 // Збірка: спочатку очищення, потім усі таски паралельно
 const build = series(
   clean,
-  parallel(bootstrapCss, bootstrapJs, bootstrapIcons, html, styles, scripts, images)
+  parallel(bootstrapCss, bootstrapJs, bootstrapIcons, html, styles, scripts, images, data)
 );
 
 exports.build = build;

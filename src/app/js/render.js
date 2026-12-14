@@ -1,7 +1,8 @@
 // ===== Завдання 3: побудова розмітки з масивів =====
 
-// Навички: для кожного елемента масиву — підпис і смужка прогресу
-function renderSkills(container, items) {
+// Навички або хобі: для кожного елемента масиву — підпис і смужка прогресу
+// barClass дозволяє обрати вигляд смужки ('bar' — помаранчева, 'bar bar--dark' — темна)
+function renderSkills(container, items, barClass = 'bar') {
   if (!container) {
     return;
   }
@@ -11,7 +12,7 @@ function renderSkills(container, items) {
 
   const html = items.map((skill) => `
     <div class="col-6">
-      <div class="bar">
+      <div class="${barClass}">
         <span class="bar__label">${skill.name}</span>
         <div class="progress" role="progressbar" aria-label="${skill.name}"
              aria-valuenow="${skill.level}" aria-valuemin="0" aria-valuemax="100">
