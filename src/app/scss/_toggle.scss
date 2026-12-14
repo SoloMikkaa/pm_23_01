@@ -1,0 +1,26 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ===== Стрілки згортання розділів (ЛР4, js/toggle.js) =====
+
+.toggle-btn {
+  @include flex-center;
+  margin-left: auto; // стрілка праворуч у заголовку
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: $font-size-base * 1.4;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+
+  // стрілка повернута, коли розділ згорнуто
+  &.is-rotated {
+    transform: rotate(-90deg);
+  }
+}
+
+// службовий клас: прихований вміст розділу
+.section__body.is-collapsed {
+  display: none;
+}
