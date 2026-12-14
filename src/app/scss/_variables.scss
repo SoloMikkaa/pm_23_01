@@ -1,0 +1,20 @@
+// ===== Змінні: кольори, шрифти, відступи (взяті з макета у Photopea) =====
+
+// Кольори
+$orange: #f46d35;
+$orange-light: #fe8a57;
+$dark: #333333;
+$gray-bar: #e0e0e0;
+$page-bg: #dedede;
+$white: #ffffff;
+
+// Шрифти
+$font: 'Raleway', Arial, sans-serif;
+$font-size-base: 13px;
+
+// Відступи та розміри (математичні операції)
+$space: 18px;                  // базовий крок відступу
+$side: $space * 3;             // 54px — відступ від краю аркуша
+$gap: $space * 2 + 4px;        // 40px — відступ між блоками
+$sheet-width: 1000px;          // ширина аркуша резюме
+$icon-size: $space + 4px;      // 22px — квадратик з іконкою

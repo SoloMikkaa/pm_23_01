@@ -1,0 +1,8 @@
+@use 'variables' as *;
+
+// ===== Навички (components/skills.html) =====
+// Смужки беруть загальні стилі з .bar (_base.scss)
+
+.skills {
+  background-color: $white;
+}

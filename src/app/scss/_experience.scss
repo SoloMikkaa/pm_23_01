@@ -1,0 +1,32 @@
+@use 'variables' as *;
+@use 'placeholders';
+
+// ===== Досвід роботи (components/experience.html) =====
+
+.experience {
+  @extend %bg-dark;
+  padding-left: $gap;
+}
+
+.job {
+  margin-bottom: $space + 8px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &__company {
+    @extend %italic-bold;
+    font-size: $font-size-base + 2px;
+  }
+
+  &__place {
+    font-style: italic;
+  }
+
+  &__years {
+    color: $orange;
+    font-size: $font-size-base + 2px;
+    font-weight: 700;
+  }
+}

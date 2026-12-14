@@ -1,0 +1,53 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'placeholders';
+
+// ===== Помаранчевий блок: контакти, фото, про мене (components/profile.html) =====
+
+.profile {
+  @extend %bg-orange;
+  margin: $gap $side 0;
+  padding: $gap $space * 2 - 2px;
+
+  &__photo {
+    padding: 8px;
+    border: none;
+    background-color: $white;
+  }
+
+  &__about {
+    line-height: 1.9;
+    text-align: justify;
+  }
+}
+
+.contacts {
+  &__item {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: $space - 4px;
+    margin-bottom: $space - 4px;
+    font-size: $font-size-base + 2px;
+    line-height: 1.4;
+  }
+
+  a {
+    color: $white;
+    text-decoration: none;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  &__icon {
+    @include flex-center;
+    flex-shrink: 0;
+    width: $icon-size;
+    height: $icon-size;
+    background-color: $dark;
+    color: $white;
+    font-size: $font-size-base - 1px;
+  }
+}

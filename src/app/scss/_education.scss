@@ -1,0 +1,22 @@
+@use 'variables' as *;
+@use 'placeholders';
+
+// ===== Освіта (components/education.html) =====
+
+.education {
+  @extend %bg-orange;
+
+  &__item {
+    margin-bottom: $space + 8px;
+  }
+
+  &__school {
+    @extend %italic-bold;
+    font-size: $font-size-base + 2px;
+  }
+
+  &__years {
+    color: $dark;
+    font-weight: 700;
+  }
+}

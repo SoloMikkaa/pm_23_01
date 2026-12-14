@@ -1,0 +1,46 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'placeholders';
+
+// ===== Рекомендації та LinkedIn (components/reference.html) =====
+
+.reference {
+  padding-left: $gap;
+
+  &__name {
+    @include uppercase-title($font-size-base + 2px);
+  }
+
+  &__address {
+    @extend %italic-bold;
+    color: $orange;
+  }
+
+  &__contacts {
+    line-height: 1.9;
+  }
+}
+
+.identity {
+  @extend %bg-dark;
+  gap: $space * 2 - 4px;
+  margin-top: $gap;
+  padding: $space $gap;
+
+  &__label {
+    font-size: $font-size-base + 2px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  &__title {
+    @include uppercase-title($font-size-base + 2px);
+  }
+
+  &__link {
+    color: $white;
+    font-style: italic;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+}

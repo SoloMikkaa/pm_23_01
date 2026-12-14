@@ -1,0 +1,26 @@
+// ===== Міксини: шматки стилів, які можна вставляти багато разів =====
+
+// Вирівнювання вмісту по центру (flex)
+@mixin flex-center {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Заголовок великими літерами заданого розміру і товщини
+@mixin uppercase-title($size, $weight: 800) {
+  font-size: $size;
+  font-weight: $weight;
+  text-transform: uppercase;
+}
+
+// Кольори смужки прогресу: заповнення і фон
+@mixin progress-colors($bar, $track) {
+  .progress {
+    background-color: $track;
+  }
+
+  .progress-bar {
+    background-color: $bar;
+  }
+}

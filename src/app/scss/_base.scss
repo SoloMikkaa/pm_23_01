@@ -1,0 +1,99 @@
+@use 'sass:math';
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ===== Спільні стилі для всієї сторінки =====
+
+body {
+  font-family: $font;
+  font-size: $font-size-base;
+  line-height: 1.6;
+  color: $dark;
+  background-color: $page-bg;
+}
+
+// Аркуш резюме
+.resume {
+  max-width: $sheet-width;
+  margin-top: $gap + 10px;
+  margin-bottom: $gap + 10px;
+  background-color: $white;
+  overflow: hidden;
+}
+
+// Блоки нижньої частини
+.section {
+  padding: $gap $side;
+}
+
+// Заголовки розділів (іконка + текст + лінія з акцентом)
+.section-title {
+  @include uppercase-title($font-size-base * 1.7);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: math.div($space, 2) - 1px;
+  margin-bottom: $space + 4px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid $dark;
+
+  // коротка товста риска під іконкою
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: $space + 12px;
+    height: 4px;
+    background-color: $orange;
+  }
+
+  // на темному та помаранчевому фоні
+  &--light {
+    color: $white;
+    border-bottom-color: $white;
+  }
+
+  &--dark-accent::after {
+    background-color: $dark;
+  }
+
+  // заголовок, вирівняний праворуч (Contact)
+  &--end {
+    justify-content: flex-end;
+
+    &::after {
+      left: auto;
+      right: 0;
+      background-color: $dark;
+    }
+  }
+}
+
+// Заголовок пункту (посада, ступінь освіти)
+.item-title {
+  @include uppercase-title($font-size-base + 4px);
+}
+
+// Звичайний абзац тексту
+.text {
+  line-height: 1.75;
+  text-align: justify;
+}
+
+// Смужка з підписом (навички, хобі) — компонент Bootstrap .progress
+.bar {
+  @include progress-colors($orange, $gray-bar);
+
+  &__label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: $font-size-base - 1px;
+    font-weight: 700;
+  }
+
+  .progress {
+    height: 6px;
+    border-radius: 0;
+  }
+}

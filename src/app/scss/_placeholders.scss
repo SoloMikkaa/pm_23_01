@@ -1,0 +1,23 @@
+@use 'variables' as *;
+
+// ===== Шаблони для наслідування через @extend =====
+// Знак % означає, що сам шаблон не потрапляє в CSS,
+// а лише його стилі копіюються в класи, які роблять @extend.
+
+// Помаранчевий фон з білим текстом
+%bg-orange {
+  background-color: $orange;
+  color: $white;
+}
+
+// Темний фон з білим текстом
+%bg-dark {
+  background-color: $dark;
+  color: $white;
+}
+
+// Жирний курсив (назви компаній, університетів)
+%italic-bold {
+  font-style: italic;
+  font-weight: 700;
+}

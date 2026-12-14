@@ -1,0 +1,15 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'placeholders';
+
+// ===== Хобі (components/hobbies.html) =====
+
+.hobbies {
+  @extend %bg-orange;
+  padding-top: 10px;
+}
+
+// темна смужка на помаранчевому фоні
+.bar--dark {
+  @include progress-colors($dark, $orange-light);
+}
